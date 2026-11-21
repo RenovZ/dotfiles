@@ -60,8 +60,10 @@ plugins {
     }
 }
 
-// Only used by the desktop GUI (`zellij terminal`): it has no host terminal
-// to report light/dark, so the window colours are pinned here.
+// Only used by the desktop GUI (`zellij terminal`); it has no host terminal
+// to report light/dark, so it falls back to `theme_dark`. Do not hard-code
+// window colours here: with no `theme` block the window follows the active
+// Zellij theme (including `terminal_colors`), so it tracks dark/light too.
 terminal {
     font "Hack Nerd Font Mono"
     font_size 12
@@ -70,36 +72,14 @@ terminal {
     opacity 0.95
     opacity_mode "background"
     blur true
-    theme {
-        background "#eff1f5"
-        foreground "#4c4f69"
-        cursor "#dc8a78"
-        black "#5c5f77"
-        red "#d20f39"
-        green "#40a02b"
-        yellow "#df8e1d"
-        blue "#1e66f5"
-        magenta "#ea76cb"
-        cyan "#179299"
-        white "#acb0be"
-        bright_black "#6c6f85"
-        bright_red "#d20f39"
-        bright_green "#40a02b"
-        bright_yellow "#df8e1d"
-        bright_blue "#1e66f5"
-        bright_magenta "#ea76cb"
-        bright_cyan "#179299"
-        bright_white "#bcc0cc"
-    }
 }
 
 mouse_mode true
 pane_frames false
 serialize_pane_viewport true
-// The desktop GUI has no host terminal to report light/dark, and it cannot be
-// pinned separately: this pins every session to light so its bars match.
-// Remove this line to restore DSR 997/CSI 2031 auto-switching (Ghostty only).
-explicit_theme_hue "light"
+// Follow the host terminal's reported hue (DSR ?996 / CSI ?2031). Ghostty
+// answers from the OS appearance, so GNOME's color-scheme drives the switch.
+// Only set `explicit_theme_hue` to override a terminal that reports wrongly.
 theme_dark "catppuccin-mocha"
 theme_light "catppuccin-latte"
 // default_layout "disable-status-bar"
