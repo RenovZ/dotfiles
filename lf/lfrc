@@ -69,19 +69,30 @@ cmd git_diffstat ${{
     ~/.config/lf/git_diffstat.sh || true
 }}
 
+## Push to the remote
 map gP :git_push
+## Pull from the remote
 map gp :git_pull
+## Run a git command (type it after `git `)
 map ge push %git<space>
+## Commit the staged changes
 map gm :git_commit
+## `git status` in a pager
 map gs :git_status
+## List the remotes
 map gr :git_remote
+## Repository info (branch, ahead/behind, recent commits)
 map gI :git_repo_info
+## Browse changed files in fzf (enter: open, ctrl-d: diff)
 map gc :git_changes
+## Diffstat of the repository
 map gd :git_diffstat
 # Full file with per-line git gutter (unified view, like editor)
 # --paging=always gives delta direct TTY access so it auto-detects terminal background
+## Full-file diff of the selection with a git gutter (delta)
 map gD $git diff --no-ext-diff -U99999 HEAD -- $f | delta --features 'line-numbers decorations' --paging=always
 # Compact diff with delta syntax highlighting
+## Compact diff of the selection (delta)
 map gC $git diff --no-ext-diff HEAD -- $f | delta --features 'line-numbers decorations' --paging=always
 
 # fzf
@@ -104,6 +115,15 @@ cmd fdi_search ${{
 cmd fda_search ${{
     ~/.config/lf/fd_search.sh --hidden --no-ignore || true
 }}
+# Only the files the default search hides: hidden dots ∪ git-ignored files
+cmd fdS_search ${{
+    ~/.config/lf/fd_search.sh --invisible || true
+}}
+
+# keybinding cheat sheet (descriptions come from the `##` lines above each map)
+cmd keyhelp ${{
+    ~/.config/lf/keyhelp.sh || true
+}}
 cmd fzf_raw ${{
     # preview="bat --color=always --style=numbers --line-range=:500 {}"
     fzf
@@ -113,30 +133,50 @@ cmd fzf_search ${{
     ~/.config/lf/fzf_search.sh || true
 }}
 
+# search prefix: all `f` bindings, described for the cheat sheet
 map f
+## Live ripgrep search with a bat preview
 map fg :fzf_search
+## Jump to a file or directory (fd + fzf)
 map fj :fzf_jump
+## ripgrep content search
 map fs :rg_search
+## Find files (respects .gitignore)
 map fd :fd_search
+## Find files including hidden dots (respects .gitignore)
 map fh :fdh_search
+## Find files ignoring .gitignore (no hidden dots)
 map fi :fdi_search
+## Find everything: hidden dots + ignored files
 map fa :fda_search
+## Find only what the default search hides (hidden dots + git-ignored)
+map fS :fdS_search
+## Open any file in $EDITOR
 map fe $$EDITOR $(fzf)
+## Raw fzf
 map fw :fzf_raw
+## Find by name, then fill the `:fzf` command line
 map ff push :fzf<space>
 
+## Toggle hidden files
 map . set hidden!
 
 #create new directory or file
 map o
 cmd mkdir %mkdir "$@"
+## Create a directory
 map od push %mkdir<space>
 cmd touch %touch "$@"
+## Create a file
 map of push %touch<space>
 
 #delete file or directories
-map x
+## Move the selection to the trash (gio, needs confirmation)
 map x push :delete<enter>
 
 # If need to show line_numbers, use `map i $LF_LINE_NUMBERS=1 ~/.config/lf/preview $f | ov` instead
+## Preview the selection in a pager (ov)
 map i $~/.config/lf/preview $f | ov
+
+## Show the keybinding cheat sheet
+map ? :keyhelp

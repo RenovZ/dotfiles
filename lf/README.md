@@ -13,6 +13,8 @@ lf/
 ├── icons               # Nerd Fonts icon mappings
 ├── colors              # Terminal color scheme
 ├── rg_search.sh        # ripgrep + fzf search script
+├── fd_search.sh        # fd + fzf file search (default/hidden/ignored/invisible modes)
+├── keyhelp.sh          # Keybinding cheat sheet (reads the `##` notes in lfrc)
 ├── lf.sh               # Launcher: refreshes the terminal background before starting lf
 └── README.md           # This file
 ```
@@ -163,6 +165,7 @@ alias lf='lfcd'
 | `g` / `G` | Go to top/bottom |
 | `Enter` | Open file or enter directory |
 | `i` | Preview the selected file in a pager (`ov`) |
+| `?` | Keybinding cheat sheet: fuzzy-search every binding by its description, `enter` runs it (replaces the default backward search, `<esc>` cancels) |
 | `q` | Quit |
 
 ### File Operations
@@ -225,16 +228,29 @@ Inside a repository the script runs a single `git status` per directory load
 | Key | Action |
 |-----|--------|
 | `f` | Prefix for the search actions below |
-| `ff` | Find by name (`find`) → pick with fzf → open in `$EDITOR` |
+| `ff` | Find by name (`find`) → pick with fzf → fill the `:fzf ` command line |
 | `fe` | Pick any file with fzf → open in `$EDITOR` |
 | `fw` | Raw `fzf` |
-| `fg` | fzf search (ripgrep) |
-| `fj` | fzf jump to directory |
-| `fs` | ripgrep search |
-| `fd` | fd search (no hidden) |
-| `fh` | fd search (with hidden) |
-| `fi` | fd search (no ignore) |
-| `fa` | fd search (all) |
+| `fg` | Live ripgrep content search with a bat preview |
+| `fj` | Jump to a file or directory (fd + fzf) |
+| `fs` | ripgrep content search |
+| `fd` | Find files (respects `.gitignore`) |
+| `fh` | Find files including hidden dots (respects `.gitignore`) |
+| `fi` | Find files ignoring `.gitignore` (no hidden dots) |
+| `fa` | Find everything: hidden dots + ignored files |
+| `fS` | Find only what the default search hides: hidden dots ∪ git-ignored files |
+
+`fS` complements the normal search instead of duplicating `fa`: the file list is
+computed once (hidden entries from `fd`, the rest from
+`git ls-files --others --ignored`), so a repository's ignored build output and
+hidden dotfiles are searchable without the noise of the whole tree.
+
+### Keybinding Descriptions
+
+Every `map` in `lfrc` is preceded by a `## description` line. `keyhelp.sh`
+reads those pairs, lists them in fzf (`?`), and replays the picked binding
+through `push` — so the cheat sheet can never drift from the real keymap.
+Add descriptions for new bindings the same way.
 
 ### Zoxide Integration
 `z` and `zi` are commands rather than key bindings, so they are run from the
