@@ -3,7 +3,7 @@ font-family = "Hack Nerd Font Mono"
 font-size = 12
 
 # window-padding-x = 4
-background-opacity = 0.85
+background-opacity = 0.95
 background-blur = true
 
 cursor-style = block
@@ -12,7 +12,7 @@ shell-integration-features = no-cursor,sudo,title
 
 # Keep the native title bar (draggable) with its height flattened by narrow.css;
 # merging into the tabs style would lose the title bar drag area
-gtk-titlebar-style = tabs
+# gtk-titlebar-style = tabs
 gtk-custom-css = ~/.config/ghostty/narrow.css
 
 # theme = dark:Ubuntu,light:Atom One Light

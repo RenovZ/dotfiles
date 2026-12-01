@@ -1,5 +1,7 @@
 keybinds primary="Ctrl Alt" secondary="Alt Super" {
     tmux {
+        unbind "h" "l" "j" "k"
+        unbind "Left" "Right" "Up" "Down"
         bind "Tab" { ToggleTab; }
         // bind "ESC" { Write 2; SwitchToMode "Normal"; }
         bind "[" { SwitchToMode "Scroll"; }
@@ -8,14 +10,10 @@ keybinds primary="Ctrl Alt" secondary="Alt Super" {
         bind "z" { ToggleFocusFullscreen; SwitchToMode "Normal"; }
         bind "c" { NewTab; SwitchToMode "Normal"; }
         bind "," { SwitchToMode "RenameTab"; }
-        bind "Left" { MoveFocus "Left"; SwitchToMode "Normal"; }
-        bind "Right" { MoveFocus "Right"; SwitchToMode "Normal"; }
-        bind "Down" { MoveFocus "Down"; SwitchToMode "Normal"; }
-        bind "Up" { MoveFocus "Up"; SwitchToMode "Normal"; }
-        bind "h" { MoveFocus "Left"; SwitchToMode "Normal"; }
-        bind "l" { MoveFocus "Right"; SwitchToMode "Normal"; }
-        bind "j" { MoveFocus "Down"; SwitchToMode "Normal"; }
-        bind "k" { MoveFocus "Up"; SwitchToMode "Normal"; }
+        // bind "h" { MoveFocus "Left"; SwitchToMode "Normal"; }
+        // bind "l" { MoveFocus "Right"; SwitchToMode "Normal"; }
+        // bind "j" { MoveFocus "Down"; SwitchToMode "Normal"; }
+        // bind "k" { MoveFocus "Up"; SwitchToMode "Normal"; }
         // bind "o" { FocusNextPane; }
         bind "d" { Detach; }
         bind "Space" { NextSwapLayout; }
@@ -33,13 +31,18 @@ keybinds primary="Ctrl Alt" secondary="Alt Super" {
     shared_except "tmux" {
         bind "Ctrl z" { SwitchToMode "Tmux"; }
     }
-    // Tab switching outside the tmux mode: Super+[ / ] with Ctrl+Alt+[ / ]
-    // as a fallback for terminals/hosts that swallow Super.
+    // Tab switching outside the tmux mode: Alt+h / Alt+l, plus Ctrl+Alt+[ / ]
+    // as an extra pair for hosts that intercept Alt combinations.
     shared_except "locked" {
-        bind "Super [" { GoToPreviousTab; }
-        bind "Super ]" { GoToNextTab; }
-        bind "Ctrl Alt [" { GoToPreviousTab; }
-        bind "Ctrl Alt ]" { GoToNextTab; }
+        bind "Alt h" { GoToPreviousTab; }
+        bind "Alt l" { GoToNextTab; }
+        bind "Ctrl Alt h" { GoToPreviousTab; }
+        bind "Ctrl Alt l" { GoToNextTab; }
+        // Pane focus: Alt+arrows
+        bind "Alt Left" { MoveFocus "Left"; }
+        bind "Alt Down" { MoveFocus "Down"; }
+        bind "Alt Up" { MoveFocus "Up"; }
+        bind "Alt Right" { MoveFocus "Right"; }
     }
     scroll {
         bind "y" { Copy; SwitchToMode "Normal"; }
