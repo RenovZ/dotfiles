@@ -174,9 +174,11 @@ map of push %touch<space>
 ## Move the selection to the trash (gio, needs confirmation)
 map x push :delete<enter>
 
-# If need to show line_numbers, use `map i $LF_LINE_NUMBERS=1 ~/.config/lf/preview $f | ov` instead
-## Preview the selection in a pager (ov)
-map i $~/.config/lf/preview $f | ov
+# If need to show line_numbers, use `map i $LF_NO_DIFF=1 LF_LINE_NUMBERS=1 ~/.config/lf/preview $f | ov` instead
+## Show the selected file's current content in a pager (ov)
+map i $LF_NO_DIFF=1 ~/.config/lf/preview $f | ov
+## Show the selected file's diff (git gutter) in a pager (ov)
+map I $~/.config/lf/preview $f | ov
 
 ## Show the keybinding cheat sheet
 map ? :keyhelp
