@@ -164,8 +164,10 @@ alias lf='lfcd'
 | `h/j/k/l` | Navigate (or arrow keys) |
 | `g` / `G` | Go to top/bottom |
 | `Enter` | Open file or enter directory |
-| `i` | Show the selected file's current content in a pager (`ov`) |
-| `I` | Show the selected file's diff (git gutter) in a pager (`ov`) |
+| `i` | Prefix for the preview actions below |
+| `id` | Show the selected file's diff (git gutter) in a pager (`ov`) |
+| `ip` | Show the selected file's current content in a pager (`ov`) |
+| `iP` | Show the selected file's current content with line numbers in a pager (`ov`) |
 | `?` | Keybinding cheat sheet: fuzzy-search every binding by its description, `enter` runs it (replaces the default backward search, `<esc>` cancels) |
 | `q` | Quit |
 

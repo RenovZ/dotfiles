@@ -125,7 +125,7 @@ text_preview() {
 	src="${1:-}"
 
 	# Git gutter: tracked, modified files get per-line markers (like editors)
-	# LF_NO_DIFF=1 forces the plain file content (used by lf `map i`)
+	# LF_NO_DIFF=1 forces the plain file content (used by lf `map ip` / `map iP`)
 	if [ -z "$flags" ] && [ -z "${LF_NO_DIFF:-}" ] && [ -n "$src" ] && [ -f "$src" ] \
 		&& git rev-parse --git-dir >/dev/null 2>&1 \
 		&& git ls-files --error-unmatch "$src" >/dev/null 2>&1 \
